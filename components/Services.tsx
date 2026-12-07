@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { services } from '@/lib/data'
 
@@ -39,9 +40,14 @@ export default function Services() {
                   <p style={{ fontSize:'0.72rem', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.14em', color:'var(--text-muted)', marginBottom:'0.3rem' }}>Outcome</p>
                   <p style={{ fontSize:'0.875rem', color:'var(--text)', lineHeight:1.5 }}>{service.outcome}</p>
                 </div>
-                <a href="#contact" style={{ display:'inline-flex', alignItems:'center', gap:'0.375rem', fontSize:'0.875rem', fontWeight:600, color:'var(--accent-light)', textDecoration:'none' }}>
-                  Discuss this service <ChevronRight style={{width:'1rem',height:'1rem'}}/>
-                </a>
+                <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.5rem 1.25rem' }}>
+                  <Link href={`/services/${service.slug}/`} style={{ display:'inline-flex', alignItems:'center', gap:'0.375rem', fontSize:'0.875rem', fontWeight:600, color:'var(--accent-light)', textDecoration:'none' }}>
+                    Learn more<span className="sr-only"> about {service.title}</span> <ChevronRight style={{width:'1rem',height:'1rem'}}/>
+                  </Link>
+                  <a href="#contact" style={{ fontSize:'0.875rem', fontWeight:500, color:'var(--text-muted)', textDecoration:'none' }}>
+                    Ask about this
+                  </a>
+                </div>
               </article>
             )
           })}
