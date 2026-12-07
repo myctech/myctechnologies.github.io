@@ -16,9 +16,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = portfolioItems.find(p => p.slug === slug)
   if (!project) return {}
+  const path = `/portfolio/${project.slug}/`
   return {
-    title: `${project.title} | MyC Technologies`,
+    title: project.title,
     description: project.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      url: path,
+      siteName: 'MyC Technologies',
+      locale: 'en_GB',
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: project.title,
+      description: project.summary,
+    },
   }
 }
 

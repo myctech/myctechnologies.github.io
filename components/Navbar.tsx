@@ -1,14 +1,18 @@
 'use client'
+/* Section links are plain <a> on purpose: next/link does not scroll to the #hash when
+   navigating from another page (e.g. /portfolio/x/ -> /#services). */
+/* eslint-disable @next/next/no-html-link-for-pages */
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 
 const navLinks = [
-  { label:'Services',  href:'#services'  },
-  { label:'Process',   href:'#process'   },
-  { label:'About',     href:'#about'     },
-  { label:'Portfolio', href:'#portfolio' },
-  { label:'Contact',   href:'#contact'   },
+  { label:'Services',  href:'/#services'  },
+  { label:'Process',   href:'/#process'   },
+  { label:'About',     href:'/#about'     },
+  { label:'Portfolio', href:'/#portfolio' },
+  { label:'Contact',   href:'/#contact'   },
 ]
 
 export default function Navbar() {
@@ -16,9 +20,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [light,    setLight]    = useState(false)
 
+  // The theme class is applied by an inline script in app/layout.tsx before first paint;
+  // here we only sync the toggle icon with it.
   useEffect(() => {
-    const stored = localStorage.getItem('myc-theme')
-    if (stored === 'light') { document.documentElement.classList.add('light'); setLight(true) }
+    setLight(document.documentElement.classList.contains('light'))
   }, [])
 
   function toggleTheme() {
@@ -52,16 +57,10 @@ export default function Navbar() {
           : '0 8px 32px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.05)',
       }}>
         {/* Logo */}
-        <a href="#home" style={{ display:'flex', alignItems:'center', textDecoration:'none' }}>
-          <Image
-            src={light ? '/logohoriblack.png' : '/logohori.png'}
-            alt="MyC Technologies"
-            width={1156}
-            height={287}
-            className="h-8 w-auto"
-            priority
-          />
-        </a>
+        <Link href="/" style={{ display:'flex', alignItems:'center', textDecoration:'none' }}>
+          <Image src="/logohori.png"      alt="MyC Technologies" width={1156} height={287} className="h-8 w-auto logo-white" priority />
+          <Image src="/logohoriblack.png" alt="MyC Technologies" width={1156} height={287} className="h-8 w-auto logo-black" priority />
+        </Link>
 
         {/* Desktop nav */}
         <nav style={{ display:'none', alignItems:'center', gap:'0.25rem' }} className="desk-nav">
@@ -82,8 +81,8 @@ export default function Navbar() {
               ? <Moon style={{width:'1.125rem',height:'1.125rem'}}/>
               : <Sun  style={{width:'1.125rem',height:'1.125rem'}}/>}
           </button>
-          <a href="#contact" className="btn-primary hide-mobile" style={{ padding:'0.625rem 1.25rem', fontSize:'0.875rem' }}>Get a Quote</a>
-          <button onClick={() => setOpen(v => !v)} aria-label="Toggle menu" style={pill} className="show-mobile">
+          <a href="/#contact" className="btn-primary hide-mobile" style={{ padding:'0.625rem 1.25rem', fontSize:'0.875rem' }}>Get a Quote</a>
+          <button onClick={() => setOpen(v => !v)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" style={pill} className="show-mobile">
             {open ? <X style={{width:'1.125rem',height:'1.125rem'}}/> : <Menu style={{width:'1.125rem',height:'1.125rem'}}/>}
           </button>
         </div>
@@ -91,7 +90,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div style={{ padding:'0.5rem 0 0' }}>
+        <div id="mobile-menu" style={{ padding:'0.5rem 0 0' }}>
           <div className="nav-shell" style={{ maxWidth:'1200px', margin:'0 auto', padding:'1rem', display:'flex', flexDirection:'column', gap:'0.375rem' }}>
             {navLinks.map(l => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)}
@@ -101,7 +100,7 @@ export default function Navbar() {
                 {l.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="btn-primary" style={{ marginTop:'0.5rem', justifyContent:'center' }}>Get a Quote</a>
+            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary" style={{ marginTop:'0.5rem', justifyContent:'center' }}>Get a Quote</a>
           </div>
         </div>
       )}
