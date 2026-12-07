@@ -2,7 +2,7 @@
 /* Section links are plain <a> on purpose: next/link does not scroll to the #hash when
    navigating from another page (e.g. /portfolio/x/ -> /#services). */
 /* eslint-disable @next/next/no-html-link-for-pages */
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Menu, X, Sun, Moon } from 'lucide-react'
@@ -15,22 +15,23 @@ const navLinks = [
   { label:'Contact',   href:'/#contact'   },
 ]
 
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
+}
+
 export default function Navbar() {
   const [open,     setOpen]     = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [light,    setLight]    = useState(false)
-
-  // The theme class is applied by an inline script in app/layout.tsx before first paint;
-  // here we only sync the toggle icon with it.
-  useEffect(() => {
-    setLight(document.documentElement.classList.contains('light'))
-  }, [])
+  // The theme class on <html> is set by an inline script in app/layout.tsx before first paint;
+  // read it from there so the toggle icon always matches.
+  const light = useSyncExternalStore(subscribeToTheme, () => document.documentElement.classList.contains('light'), () => false)
 
   function toggleTheme() {
     const next = !light
-    setLight(next)
-    if (next) { document.documentElement.classList.add('light');    localStorage.setItem('myc-theme', 'light') }
-    else       { document.documentElement.classList.remove('light'); localStorage.setItem('myc-theme', 'dark')  }
+    document.documentElement.classList.toggle('light', next)
+    localStorage.setItem('myc-theme', next ? 'light' : 'dark')
   }
 
   useEffect(() => {
