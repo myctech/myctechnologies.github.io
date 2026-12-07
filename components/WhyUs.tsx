@@ -7,10 +7,10 @@ const colorMap: Record<string,string> = {
 }
 
 const keyPoints = [
-  'Clear call-to-action hierarchy throughout every touchpoint',
-  'Stronger mobile layout and faster load times',
-  'Better trust signals for support, security, and delivery',
-  'Consistent, professional communication from day one',
+  'You deal directly with us, not a call centre or ticket queue',
+  'We explain the problem and your options before any work starts',
+  'Help for individuals as well as small businesses',
+  'Your first conversation is free, with no obligation',
 ]
 
 export default function WhyUs() {
@@ -18,19 +18,19 @@ export default function WhyUs() {
     <section id="why-us" style={{ padding:'0 1.5rem 6rem', scrollMarginTop:'7rem' }}>
       <div style={{ maxWidth:'1200px', margin:'0 auto' }}>
         <div style={{ textAlign:'center', maxWidth:'600px', margin:'0 auto 3.5rem' }}>
-          <p className="eyebrow" style={{ marginBottom:'0.875rem' }}>Why Choose Us</p>
+          <p className="eyebrow" style={{ marginBottom:'0.875rem' }}>Why Choose MyC</p>
           <h2 className="font-display" style={{ fontSize:'clamp(1.875rem,3.5vw,2.75rem)', fontWeight:700, letterSpacing:'-0.03em', lineHeight:1.15, color:'var(--text)', marginBottom:'1rem' }}>
-            Built to earn trust and <span className="text-gradient">deliver results</span>.
+            IT help that&apos;s <span className="text-gradient">clear, local and practical</span>.
           </h2>
-          <p style={{ fontSize:'1.05rem', color:'var(--text-muted)', lineHeight:1.7 }}>We do not just fix problems — we build confidence. Here is what sets MyC Technologies apart.</p>
+          <p style={{ fontSize:'1.05rem', color:'var(--text-muted)', lineHeight:1.7 }}>Whether it&apos;s a laptop that won&apos;t start, a website you need, or a question about security, here&apos;s what you can expect when you work with us.</p>
         </div>
 
         <div style={{ display:'grid', gridTemplateColumns:'1fr', gap:'1.25rem' }} className="why-grid">
           {/* Summary card */}
           <div className="card-elevated" style={{ padding:'clamp(1.75rem,4vw,2.5rem)' }}>
-            <p className="eyebrow" style={{ marginBottom:'0.875rem' }}>The MyC difference</p>
-            <h3 className="font-display" style={{ fontSize:'1.5rem', fontWeight:700, color:'var(--text)', letterSpacing:'-0.02em', lineHeight:1.3, marginBottom:'1rem' }}>A service that sells trust as clearly as it sells capability.</h3>
-            <p style={{ fontSize:'0.9rem', color:'var(--text-muted)', lineHeight:1.7, marginBottom:'1.75rem' }}>Every touchpoint is designed to give visitors the proof they need to feel confident choosing us as their partner.</p>
+            <p className="eyebrow" style={{ marginBottom:'0.875rem' }}>What to expect</p>
+            <h3 className="font-display" style={{ fontSize:'1.5rem', fontWeight:700, color:'var(--text)', letterSpacing:'-0.02em', lineHeight:1.3, marginBottom:'1rem' }}>One local contact for repairs, websites and security.</h3>
+            <p style={{ fontSize:'0.9rem', color:'var(--text-muted)', lineHeight:1.7, marginBottom:'1.75rem' }}>Instead of juggling separate providers, you get one point of contact who understands how your devices, website and data fit together.</p>
             <div style={{ display:'flex', flexDirection:'column', gap:'0.75rem', marginBottom:'2rem' }}>
               {keyPoints.map(point => (
                 <div key={point} style={{ display:'flex', alignItems:'flex-start', gap:'0.75rem', fontSize:'0.875rem', color:'var(--text-muted)', lineHeight:1.6 }}>
@@ -40,8 +40,8 @@ export default function WhyUs() {
               ))}
             </div>
             <div style={{ padding:'1.25rem', borderRadius:'1rem', background:'linear-gradient(135deg,rgba(59,130,246,0.1),rgba(6,182,212,0.08))', border:'1px solid rgba(59,130,246,0.2)' }}>
-              <p style={{ fontSize:'0.95rem', fontWeight:600, color:'var(--text)', marginBottom:'0.25rem' }}>London-based, client-focused IT</p>
-              <p style={{ fontSize:'0.85rem', color:'var(--text-muted)' }}>Supporting London businesses and individuals with technology they can rely on.</p>
+              <p style={{ fontSize:'0.95rem', fontWeight:600, color:'var(--text)', marginBottom:'0.25rem' }}>Based in London</p>
+              <p style={{ fontSize:'0.85rem', color:'var(--text-muted)' }}>Helping individuals and small businesses across London.</p>
             </div>
           </div>
 
