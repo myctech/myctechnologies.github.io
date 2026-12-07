@@ -126,6 +126,7 @@ export default function Footer() {
             {['Services','Portfolio','Contact'].map(label => (
               <a key={label} href={`/#${label.toLowerCase()}`} className="footer-link" style={{ fontSize:'0.82rem' }}>{label}</a>
             ))}
+            <Link href="/privacy/" className="footer-link" style={{ fontSize:'0.82rem' }}>Privacy Policy</Link>
           </div>
         </div>
       </div>

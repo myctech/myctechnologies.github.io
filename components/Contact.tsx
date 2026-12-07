@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, FormEvent } from 'react'
 import emailjs from '@emailjs/browser'
+import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { contactDetails, serviceOptions } from '@/lib/data'
 
@@ -186,6 +187,11 @@ export default function Contact() {
                   <label className="form-label" htmlFor="cf-message">Project details <span aria-hidden="true" style={{ color:'#f87171' }}>*</span></label>
                   <textarea id="cf-message" name="message" required rows={5} placeholder="Tell us about your issue, goal, or project. Include anything that helps us understand the scope quickly." className="form-field" style={{ resize:'vertical', minHeight:'130px', borderRadius:'0.875rem' }}/>
                 </div>
+
+                <p style={{ fontSize:'0.8rem', color:'var(--text-muted)', lineHeight:1.6 }}>
+                  We&apos;ll only use these details to reply to your enquiry. Please don&apos;t include passwords or other sensitive information. See our{' '}
+                  <Link href="/privacy/" style={{ color:'var(--accent-light)', fontWeight:600 }}>privacy policy</Link>.
+                </p>
 
                 <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:'1rem' }}>
                   <p style={{ fontSize:'0.82rem', color:'var(--text-muted)' }}>
