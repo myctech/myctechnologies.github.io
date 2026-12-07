@@ -55,7 +55,7 @@ export default function PrivacyPage() {
             <p style={p}><strong style={{ color:'var(--text)' }}>When you email or call us:</strong> your contact details and whatever you choose to tell us.</p>
             <p style={p}><strong style={{ color:'var(--text)' }}>When you become a client:</strong> the details needed to carry out and invoice the work, such as your name, contact details, address and information about your devices, website or systems.</p>
             <p style={p}>
-              We ask you not to send passwords or other sensitive information through the contact form. If a job needs access
+              We ask you not to send login details or other sensitive information through the contact form. If a job needs access
               to an account or device, we will agree a safe way to handle it with you directly.
             </p>
 
