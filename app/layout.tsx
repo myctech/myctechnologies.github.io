@@ -97,10 +97,14 @@ const localBusinessSchema = {
   },
 }
 
+const THEME_SCRIPT = `try{var t=localStorage.getItem('myc-theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light')}catch(e){}`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
+        {/* Apply the saved (or system) theme before first paint to avoid a dark flash in light mode. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}

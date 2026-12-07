@@ -1,13 +1,17 @@
 'use client'
+/* Section links are plain <a> on purpose: next/link does not scroll to the #hash when
+   navigating from another page (e.g. /portfolio/x/ -> /#services). */
+/* eslint-disable @next/next/no-html-link-for-pages */
 import Image from 'next/image'
+import Link from 'next/link'
 import { Mail, PhoneCall } from 'lucide-react'
 
 const navLinks = [
-  { label:'Services',  href:'#services'  },
-  { label:'Process',   href:'#process'   },
-  { label:'About',     href:'#about'     },
-  { label:'Portfolio', href:'#portfolio' },
-  { label:'Contact',   href:'#contact'   },
+  { label:'Services',  href:'/#services'  },
+  { label:'Process',   href:'/#process'   },
+  { label:'About',     href:'/#about'     },
+  { label:'Portfolio', href:'/#portfolio' },
+  { label:'Contact',   href:'/#contact'   },
 ]
 
 const services = [
@@ -48,15 +52,10 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <a href="#home" style={{ display:'inline-flex', alignItems:'center', textDecoration:'none', marginBottom:'1.25rem' }}>
-              <Image
-                src="/logohori.png"
-                alt="MyC Technologies"
-                width={1156}
-                height={287}
-                className="h-8 w-auto"
-              />
-            </a>
+            <Link href="/" style={{ display:'inline-flex', alignItems:'center', textDecoration:'none', marginBottom:'1.25rem' }}>
+              <Image src="/logohori.png"      alt="MyC Technologies" width={1156} height={287} className="h-8 w-auto logo-white" />
+              <Image src="/logohoriblack.png" alt="MyC Technologies" width={1156} height={287} className="h-8 w-auto logo-black" />
+            </Link>
             <p style={{ fontSize:'0.875rem', color:'var(--text-muted)', lineHeight:1.7, maxWidth:'280px', marginBottom:'1.25rem' }}>
               IT services for businesses and individuals in London. Repair, design, cybersecurity, and recovery — under one trusted partner.
             </p>
@@ -103,7 +102,7 @@ export default function Footer() {
           <div>
             <h3 style={{ fontSize:'0.78rem', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.16em', color:'var(--text-subtle)', marginBottom:'1.125rem' }}>Services</h3>
             <div style={{ display:'flex', flexDirection:'column', gap:'0.625rem' }}>
-              {services.map(s => <a key={s} href="#services" className="footer-link">{s}</a>)}
+              {services.map(s => <a key={s} href="/#services" className="footer-link">{s}</a>)}
             </div>
           </div>
 
@@ -111,7 +110,7 @@ export default function Footer() {
           <div>
             <h3 style={{ fontSize:'0.78rem', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.16em', color:'var(--text-subtle)', marginBottom:'1.125rem' }}>Get started</h3>
             <p style={{ fontSize:'0.875rem', color:'var(--text-muted)', lineHeight:1.7, marginBottom:'1.25rem' }}>Ready to make your technology work for you? Get in touch for a free, no-obligation conversation.</p>
-            <a href="#contact" className="btn-primary" style={{ fontSize:'0.875rem' }}>Get a Free Quote</a>
+            <a href="/#contact" className="btn-primary" style={{ fontSize:'0.875rem' }}>Get a Free Quote</a>
             <div style={{ marginTop:'1.5rem', display:'inline-flex', alignItems:'center', gap:'0.5rem', padding:'0.5rem 0.875rem', borderRadius:'999px', border:'1px solid var(--border)', background:'var(--bg-card)', fontSize:'0.78rem', color:'var(--text-muted)' }}>
               <span style={{ width:'0.5rem', height:'0.5rem', borderRadius:'50%', background:'var(--emerald)', boxShadow:'0 0 6px var(--emerald)', display:'inline-block' }}/>
               London, United Kingdom
@@ -125,7 +124,7 @@ export default function Footer() {
           <p style={{ fontSize:'0.82rem', color:'var(--text-subtle)' }}>© {year} MyC Technologies. All rights reserved.</p>
           <div style={{ display:'flex', flexWrap:'wrap', gap:'1.5rem' }}>
             {['Services','Portfolio','Contact'].map(label => (
-              <a key={label} href={`#${label.toLowerCase()}`} className="footer-link" style={{ fontSize:'0.82rem' }}>{label}</a>
+              <a key={label} href={`/#${label.toLowerCase()}`} className="footer-link" style={{ fontSize:'0.82rem' }}>{label}</a>
             ))}
           </div>
         </div>
