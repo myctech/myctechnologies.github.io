@@ -157,6 +157,15 @@ body {
 .rise-4 { animation:rise 0.8s ease both 0.55s; }
 .rise-5 { animation:rise 0.8s ease both 0.7s; }
 
+/* Service pages */
+.svc-faq { border-top:1px solid var(--border); }
+.svc-faq:first-child { border-top:none; }
+.svc-faq summary { cursor:pointer; list-style:none; padding:1rem 2rem 1rem 0; font-weight:600; font-size:1rem; color:var(--text); position:relative; }
+.svc-faq summary::-webkit-details-marker { display:none; }
+.svc-faq summary::after { content:'+'; position:absolute; right:0.25rem; top:50%; transform:translateY(-50%); font-size:1.25rem; font-weight:400; color:var(--accent-light); }
+.svc-faq[open] summary::after { content:'\2212'; }
+.svc-faq p { padding:0 0 1.125rem; font-size:0.95rem; color:var(--text-muted); line-height:1.7; }
+
 /* ── Responsive grid rules ── */
 @media(min-width:640px){
   .services-grid { grid-template-columns:repeat(2,1fr)!important; }
@@ -166,6 +175,8 @@ body {
 }
 @media(min-width:768px){
   .process-grid   { grid-template-columns:repeat(2,1fr)!important; }
+  .svc-grid, .svc-steps { grid-template-columns:repeat(2,1fr)!important; }
+  .svc-related    { grid-template-columns:repeat(3,1fr)!important; }
   .cta-inner      { flex-direction:row!important; align-items:center!important; justify-content:space-between!important; }
   .cta-buttons    { align-items:flex-end!important; flex-shrink:0; }
 }

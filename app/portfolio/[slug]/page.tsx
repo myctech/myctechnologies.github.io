@@ -42,13 +42,6 @@ export default async function ProjectPage({ params }: Props) {
   const project = portfolioItems.find(p => p.slug === slug)
   if (!project) notFound()
 
-  const gradients: Record<string,string> = {
-    'desktop-customisation': 'radial-gradient(circle at 70% 30%,rgba(139,92,246,0.6),transparent 60%),radial-gradient(circle at 30% 70%,rgba(59,130,246,0.4),transparent 60%)',
-    'website-creation':      'radial-gradient(circle at 30% 30%,rgba(59,130,246,0.6),transparent 60%),radial-gradient(circle at 70% 70%,rgba(6,182,212,0.4),transparent 60%)',
-    'computer-repair':       'radial-gradient(circle at 50% 30%,rgba(245,158,11,0.5),transparent 60%),radial-gradient(circle at 50% 70%,rgba(239,68,68,0.3),transparent 60%)',
-    'cybersecurity-assessment': 'radial-gradient(circle at 50% 30%,rgba(16,185,129,0.5),transparent 60%),radial-gradient(circle at 50% 70%,rgba(6,182,212,0.3),transparent 60%)',
-  }
-
   const sections = [
     { label: 'The Challenge', body: project.challenge },
     { label: 'Our Approach',  body: project.approach  },
@@ -97,10 +90,9 @@ export default async function ProjectPage({ params }: Props) {
             </div>
 
             {/* Visual card */}
-            <div style={{ borderRadius:'1.5rem', overflow:'hidden', aspectRatio:'16/9', position:'relative', border:'1px solid var(--border)', background:'#0f172a' }}>
-              <div style={{ position:'absolute', inset:0, opacity:0.7, backgroundImage: gradients[project.slug] || 'none' }}/>
-              <div style={{ position:'absolute', inset:0, backgroundImage:'linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px)', backgroundSize:'40px 40px' }}/>
-              <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'5rem', opacity:0.3 }}>{project.icon}</div>
+            <div style={{ borderRadius:'1.5rem', overflow:'hidden', aspectRatio:'4/3', position:'relative', border:'1px solid var(--border)', background:'#0a1426' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration, no optimisation needed */}
+              <img src={`/portfolio/${project.slug}.svg`} alt={`Illustration for ${project.title}`} style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover' }}/>
             </div>
           </div>
 

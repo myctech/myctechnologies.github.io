@@ -5,6 +5,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Mail, PhoneCall } from 'lucide-react'
+import { services } from '@/lib/data'
 
 const navLinks = [
   { label:'Services',  href:'/#services'  },
@@ -14,11 +15,6 @@ const navLinks = [
   { label:'Contact',   href:'/#contact'   },
 ]
 
-const services = [
-  'Computer Repair','Website Design','Cybersecurity Assessments',
-  'Virus & Malware Removal','Data Backup & Recovery',
-  'Hardware Checks','Desktop Customisation','Security Policy Development',
-]
 
 const socialLinks = [
   {
@@ -102,7 +98,7 @@ export default function Footer() {
           <div>
             <h3 style={{ fontSize:'0.78rem', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.16em', color:'var(--text-subtle)', marginBottom:'1.125rem' }}>Services</h3>
             <div style={{ display:'flex', flexDirection:'column', gap:'0.625rem' }}>
-              {services.map(s => <a key={s} href="/#services" className="footer-link">{s}</a>)}
+              {services.map(s => <Link key={s.slug} href={`/services/${s.slug}/`} className="footer-link">{s.title}</Link>)}
             </div>
           </div>
 

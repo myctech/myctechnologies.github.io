@@ -14,10 +14,9 @@ export default function Portfolio() {
         <div style={{ display:'grid', gridTemplateColumns:'1fr', gap:'1.25rem' }} className="portfolio-grid">
           {portfolioItems.map(item => (
             <div key={item.title} className="portfolio-card" style={{ border:'1px solid var(--border)', aspectRatio:'4/5' }}>
-              <div className="portfolio-card-inner" style={{ background:'#0f172a' }}>
-                <div style={{ position:'absolute', inset:0, opacity:0.7, backgroundImage:item.gradient }}/>
-                <div style={{ position:'absolute', inset:0, backgroundImage:'linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px)', backgroundSize:'40px 40px' }}/>
-                <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'4rem', opacity:0.3 }}>{item.icon}</div>
+              <div className="portfolio-card-inner" style={{ background:'#0a1426' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration, no optimisation needed */}
+                <img src={`/portfolio/${item.slug}.svg`} alt="" loading="lazy" style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'contain', objectPosition:'center 38%', transform:'scale(1.12)' }}/>
               </div>
 
               <div className="portfolio-overlay">
