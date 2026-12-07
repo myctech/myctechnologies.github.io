@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Illustration: files recovered from a failing laptop drive onto an external backup drive">
+  <defs>
+    <radialGradient id="g1" cx="0.3" cy="0.25" r="0.7"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.45"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.75" cy="0.8" r="0.6"><stop offset="0" stop-color="#3B82F6" stop-opacity="0.35"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#94A3DC" stroke-opacity="0.06" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#0A1426"/>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <rect width="1200" height="900" fill="url(#g2)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <g>
+    <rect x="170" y="250" width="420" height="270" rx="18" fill="#101D36" stroke="#3B5B9A" stroke-width="3"/>
+    <rect x="190" y="270" width="380" height="230" rx="8" fill="#0D1830"/>
+    <path d="M130 520 h500 l-30 40 h-440 z" fill="#22345C"/><rect x="330" y="528" width="100" height="10" rx="5" fill="#2E4475"/>
+    <rect x="250" y="335" width="260" height="22" rx="11" fill="#1A2B4D"/><rect x="250" y="335" width="260" height="22" rx="11" fill="#10B981" fill-opacity="0.85"/>
+    <path d="M370 410 l14 14 l28 -28" fill="none" stroke="#34D399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="300" y="450" width="160" height="12" rx="6" fill="#2A3F6B"/>
+  </g>
+  <g>
+    <rect x="250" y="610" width="260" height="90" rx="12" fill="#1A2440" stroke="#F59E0B" stroke-width="3" stroke-dasharray="10 8"/>
+    <rect x="272" y="632" width="60" height="46" rx="6" fill="#2A3557"/><rect x="346" y="632" width="60" height="46" rx="6" fill="#2A3557"/><rect x="420" y="632" width="68" height="46" rx="6" fill="#2A3557"/>
+    <path d="M520 640 l18 -28 l18 28 z" fill="#F59E0B"/><rect x="536" y="621" width="4" height="10" fill="#0A1426"/><rect x="536" y="634" width="4" height="4" fill="#0A1426"/>
+  </g>
+  <g fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16">
+    <path d="M600 380 C 680 380, 700 330, 770 330"/><path d="M600 420 C 690 420, 700 470, 770 470"/>
+  </g>
+  <g>
+    <g transform="translate(700 250)"><path d="M0 0 h50 l20 20 v70 h-70 z" fill="#DCE6F7" fill-opacity="0.92"/><path d="M50 0 v20 h20" fill="#B8C7E6"/><rect x="12" y="40" width="44" height="6" rx="3" fill="#3B82F6"/><rect x="12" y="54" width="34" height="6" rx="3" fill="#94A3B8"/></g>
+    <g transform="translate(700 420)"><path d="M0 0 h50 l20 20 v70 h-70 z" fill="#DCE6F7" fill-opacity="0.92"/><path d="M50 0 v20 h20" fill="#B8C7E6"/><rect x="12" y="40" width="44" height="6" rx="3" fill="#06B6D4"/><rect x="12" y="54" width="34" height="6" rx="3" fill="#94A3B8"/></g>
+  </g>
+  <g>
+    <rect x="830" y="270" width="210" height="300" rx="26" fill="#101D36" stroke="#3B82F6" stroke-width="4"/>
+    <rect x="860" y="300" width="150" height="10" rx="5" fill="#2A3F6B"/><rect x="860" y="320" width="110" height="10" rx="5" fill="#2A3F6B"/>
+    <circle cx="935" cy="440" r="62" fill="#10B981" fill-opacity="0.15" stroke="#34D399" stroke-width="5"/>
+    <path d="M905 440 l20 20 l40 -40" fill="none" stroke="#34D399" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1005" cy="540" r="7" fill="#34D399"/>
+  </g>
+</svg>

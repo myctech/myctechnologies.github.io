@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Illustration: a security assessment report with findings ranked by risk">
+  <defs>
+    <radialGradient id="g1" cx="0.3" cy="0.25" r="0.7"><stop offset="0" stop-color="#10B981" stop-opacity="0.45"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.75" cy="0.8" r="0.6"><stop offset="0" stop-color="#06B6D4" stop-opacity="0.35"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#94A3DC" stroke-opacity="0.06" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#0A1426"/>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <rect width="1200" height="900" fill="url(#g2)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <g>
+    <rect x="300" y="160" width="440" height="580" rx="22" fill="#101D36" stroke="#3B5B9A" stroke-width="3"/>
+    <rect x="400" y="140" width="240" height="50" rx="14" fill="#22345C" stroke="#3B5B9A" stroke-width="3"/>
+    <rect x="345" y="230" width="220" height="22" rx="8" fill="#DCE6F7" fill-opacity="0.9"/><rect x="345" y="266" width="300" height="11" rx="5" fill="#2A3F6B"/>
+    <g><rect x="345" y="320" width="350" height="70" rx="12" fill="#2A1626"/><rect x="345" y="320" width="10" height="70" rx="5" fill="#F87171"/><rect x="375" y="340" width="180" height="12" rx="6" fill="#FCA5A5"/><rect x="375" y="362" width="240" height="9" rx="4" fill="#5B3446"/><rect x="630" y="342" width="46" height="26" rx="13" fill="#F87171" fill-opacity="0.25"/></g>
+    <g><rect x="345" y="410" width="350" height="70" rx="12" fill="#2A2416"/><rect x="345" y="410" width="10" height="70" rx="5" fill="#FBBF24"/><rect x="375" y="430" width="150" height="12" rx="6" fill="#FCD34D"/><rect x="375" y="452" width="210" height="9" rx="4" fill="#5B4A2A"/><rect x="630" y="432" width="46" height="26" rx="13" fill="#FBBF24" fill-opacity="0.25"/></g>
+    <g><rect x="345" y="500" width="350" height="70" rx="12" fill="#13291F"/><rect x="345" y="500" width="10" height="70" rx="5" fill="#34D399"/><rect x="375" y="520" width="200" height="12" rx="6" fill="#6EE7B7"/><rect x="375" y="542" width="190" height="9" rx="4" fill="#24513C"/><rect x="630" y="522" width="46" height="26" rx="13" fill="#34D399" fill-opacity="0.25"/></g>
+    <rect x="345" y="610" width="120" height="11" rx="5" fill="#2A3F6B"/><rect x="345" y="634" width="200" height="11" rx="5" fill="#2A3F6B"/><rect x="345" y="658" width="160" height="11" rx="5" fill="#2A3F6B"/>
+  </g>
+  <g>
+    <path d="M860 250 l120 40 v100 c0 80 -55 130 -120 160 c-65 -30 -120 -80 -120 -160 v-100 z" fill="#0F2A2A" stroke="#34D399" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M815 395 l32 32 l62 -62" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <circle cx="790" cy="600" r="70" fill="#06B6D4" fill-opacity="0.12" stroke="#22D3EE" stroke-width="10"/>
+    <path d="M840 650 l70 70" stroke="#22D3EE" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>
