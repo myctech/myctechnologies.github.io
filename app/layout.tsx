@@ -1,19 +1,22 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const inter = Inter({
-  subsets: ['latin'],
+// Fonts are stored in the repo (app/fonts, from Fontsource, SIL OFL 1.1) instead of using
+// next/font/google, which downloads them from Google on every build and fails the build if
+// that download fails. Variable fonts cover all weights used on the site.
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
   variable: '--font-inter',
   display: 'swap',
-  weight: ['400','500','600','700'],
+  weight: '100 900',
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
+const spaceGrotesk = localFont({
+  src: './fonts/space-grotesk-latin-wght-normal.woff2',
   variable: '--font-space',
   display: 'swap',
-  weight: ['400','500','600','700'],
+  weight: '300 700',
 })
 
 const SITE_URL  = 'https://myctechnologies.com'
