@@ -49,10 +49,10 @@ export const trustPoints = [
 ]
 
 export const differentiators = [
-  { title:'Fast, focused support',        description:'Urgent issues handled with a response mindset that prioritises stability, clarity, and momentum — not queues and waiting.',                       icon:TimerReset,  color:'blue'    as const },
-  { title:'Tailored recommendations',     description:'Advice based on your actual setup, goals, and risk profile — not generic one-size-fits-all fixes copy-pasted from a script.',                   icon:Workflow,    color:'cyan'    as const },
-  { title:'Security built into the work', description:'From websites to workstation setup, performance and protection are considered together — not bolted on as an afterthought.',                    icon:ShieldCheck, color:'emerald' as const },
-  { title:'Professional communication',   description:'Clear updates, sensible explanations, and delivery that feels organised from first contact to final result — every time.',                       icon:Activity,    color:'violet'  as const },
+  { title:'Quick to respond', description:'We aim to reply to every enquiry within one business day, and urgent problems are dealt with first so you are not left waiting.',                       icon:TimerReset,  color:'blue'    as const },
+  { title:'Advice that fits you', description:'We look at your actual setup and what you need before recommending anything. No one-size-fits-all fixes and no unnecessary extras.',                   icon:Workflow,    color:'cyan'    as const },
+  { title:'Security from the start', description:'Whether we are repairing a laptop or building a website, keeping your data safe is part of the job, not an add-on.',                    icon:ShieldCheck, color:'emerald' as const },
+  { title:'Plain English, no jargon', description:'You will know what we are doing, why, and what happens next, with clear updates from first message to finished job.',                       icon:Activity,    color:'violet'  as const },
 ]
 
 export type PortfolioProject = {
