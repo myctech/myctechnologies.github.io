@@ -189,7 +189,7 @@ export default function Contact() {
                 </div>
 
                 <p style={{ fontSize:'0.8rem', color:'var(--text-muted)', lineHeight:1.6 }}>
-                  We&apos;ll only use these details to reply to your enquiry. Please don&apos;t include passwords or other sensitive information. See our{' '}
+                  We&apos;ll only use these details to reply to your enquiry. Please don&apos;t include login details or other sensitive information. See our{' '}
                   <Link href="/privacy/" style={{ color:'var(--accent-light)', fontWeight:600 }}>privacy policy</Link>.
                 </p>
 
