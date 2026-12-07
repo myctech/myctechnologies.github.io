@@ -39,6 +39,17 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Mobile menu: close on Escape or when the screen widens to the desktop layout.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onWide = () => { if (mq.matches) setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onWide)
+    return () => { window.removeEventListener('keydown', onKey); mq.removeEventListener('change', onWide) }
+  }, [open])
+
   const pill: React.CSSProperties = {
     display:'inline-flex', alignItems:'center', justifyContent:'center',
     width:'2.5rem', height:'2.5rem', borderRadius:'50%',
@@ -88,21 +99,19 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: overlays the page below the navbar instead of pushing content down */}
       {open && (
-        <div id="mobile-menu" style={{ padding:'0.5rem 0 0' }}>
-          <div className="nav-shell" style={{ maxWidth:'1200px', margin:'0 auto', padding:'1rem', display:'flex', flexDirection:'column', gap:'0.375rem' }}>
+        <>
+          <div className="mobile-nav-backdrop show-mobile" onClick={() => setOpen(false)} aria-hidden="true" />
+          <nav id="mobile-menu" aria-label="Main" className="mobile-nav-panel show-mobile">
             {navLinks.map(l => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)}
-                style={{ padding:'0.875rem 1rem', borderRadius:'0.875rem', fontSize:'0.95rem', fontWeight:500, color:'var(--text-muted)', textDecoration:'none', border:'1px solid transparent', transition:'all 0.2s' }}
-                onMouseEnter={e=>{ const el=e.target as HTMLElement; el.style.borderColor='var(--border)'; el.style.background='var(--accent-dim)'; el.style.color='var(--text)'; }}
-                onMouseLeave={e=>{ const el=e.target as HTMLElement; el.style.borderColor='transparent'; el.style.background='transparent'; el.style.color='var(--text-muted)'; }}>
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="mobile-nav-link">
                 {l.label}
               </a>
             ))}
-            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary" style={{ marginTop:'0.5rem', justifyContent:'center' }}>Get a Quote</a>
-          </div>
-        </div>
+            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary" style={{ marginTop:'0.75rem', width:'100%' }}>Get a Quote</a>
+          </nav>
+        </>
       )}
     </header>
   )
